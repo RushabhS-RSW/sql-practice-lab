@@ -1,0 +1,16 @@
+{
+  "name": "sql-practice-lab",
+  "version": "1.0.0",
+  "description": "Practice MySQL & PostgreSQL with real tables, expected outputs and interview questions",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "setup": "node setup.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "mysql2": "^3.26.1",
+    "pg": "^8.23.1"
+  }
+}

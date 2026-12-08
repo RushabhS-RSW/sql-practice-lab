@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL Practice Lab — MySQL & PostgreSQL</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">⛁</span> SQL Practice Lab</div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="practice" class="active">Practice</button>
+      <button data-tab="interview">Interview Q&amp;A</button>
+      <button data-tab="playground">Playground</button>
+      <button data-tab="tables">Tables</button>
+    </nav>
+    <div class="engine-switch" id="engineSwitch">
+      <button data-engine="mysql" class="active"><i class="dot" id="dot-mysql"></i>MySQL</button>
+      <button data-engine="postgres"><i class="dot" id="dot-postgres"></i>PostgreSQL</button>
+    </div>
+    <button class="ghost" id="resetBtn" title="Drop & recreate the 5 tables with original data">↺ Reset DB</button>
+  </header>
+
+  <!-- PRACTICE -->
+  <section class="view active fixed" id="view-practice">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-head">
+        <div class="chips" id="levelChips">
+          <button data-level="all" class="active">All</button>
+          <button data-level="beginner">Beginner</button>
+          <button data-level="intermediate">Intermediate</button>
+          <button data-level="advanced">Advanced</button>
+        </div>
+        <div class="progress" id="progress"></div>
+      </div>
+      <ul class="ex-list scroll" id="exList"></ul>
+    </aside>
+
+    <section class="pane problem" id="problemPane">
+      <div class="pane-head" id="exHead"></div>
+      <div class="subtabs" id="probTabs">
+        <button data-pt="tables" class="active">🗂 Tables</button>
+        <button data-pt="expected">🎯 Expected output</button>
+        <button data-pt="hint">💡 Hint</button>
+        <button data-pt="solution">👁 Solution</button>
+      </div>
+      <div class="pane-body scroll" id="probBody"></div>
+    </section>
+
+    <section class="pane work" id="workPane">
+      <div class="toolbar">
+        <button class="icon" id="toggleSide" title="Show / hide question list">☰</button>
+        <span class="tb-title" id="editorTitle">Your query</span>
+        <span class="grow"></span>
+        <button class="ghost" id="prevBtn" title="Previous question">←</button>
+        <button class="ghost" id="nextBtn" title="Next question">→</button>
+        <button class="ghost" id="clearBtn" title="Clear editor">Clear</button>
+        <button class="primary" id="runBtn">▶ Run &amp; Check <kbd>⌘/Ctrl ↵</kbd></button>
+      </div>
+      <div class="split" id="exSplit">
+        <textarea id="sql" class="editor" spellcheck="false"></textarea>
+        <div class="splitter" title="Drag to resize"></div>
+        <div class="results">
+          <div class="subtabs" id="resTabs">
+            <button data-rt="mine" class="active">Your output</button>
+            <button data-rt="compare">Compare with expected</button>
+            <span class="grow"></span>
+            <span class="verdict-pill" id="verdictPill"></span>
+          </div>
+          <div class="pane-body scroll" id="resBody"><div class="empty">Write a query and press <b>Run &amp; Check</b> (⌘/Ctrl + Enter).</div></div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- INTERVIEW -->
+  <section class="view" id="view-interview">
+    <div class="iv-wrap">
+      <div class="iv-toolbar">
+        <div class="chips" id="ivLevelChips">
+          <button data-level="all" class="active">All</button>
+          <button data-level="beginner">Beginner</button>
+          <button data-level="intermediate">Intermediate</button>
+          <button data-level="advanced">Advanced</button>
+        </div>
+        <select id="ivTag">
+          <option value="all">All topics</option>
+          <option>Both</option><option>MySQL</option><option>PostgreSQL</option><option>MySQL vs PostgreSQL</option>
+        </select>
+        <input id="ivSearch" placeholder="Search questions…" />
+        <button class="primary" id="ivQuiz">🎲 Mock interview</button>
+        <button class="ghost" id="ivToggleAll">Show all answers</button>
+      </div>
+      <div class="progress" id="ivProgress"></div>
+      <div id="ivList"></div>
+    </div>
+  </section>
+
+  <!-- PLAYGROUND -->
+  <section class="view fixed" id="view-playground">
+    <aside class="sidebar">
+      <div class="side-head"><b>Schema</b><div class="muted small">Click a table to preview its rows · click a column to insert it</div></div>
+      <div class="scroll" id="pgSchema"></div>
+    </aside>
+    <section class="pane work">
+      <div class="toolbar">
+        <span class="tb-title">Free SQL Playground <span class="muted small" id="pgEngine"></span></span>
+        <span class="grow"></span>
+        <label class="check"><input type="checkbox" id="pgCommit" /> Commit changes</label>
+        <button class="ghost" id="pgClear">Clear</button>
+        <button class="primary" id="pgRun">▶ Run <kbd>⌘/Ctrl ↵</kbd></button>
+      </div>
+      <div class="split" id="pgSplit">
+        <textarea id="pgSql" class="editor" spellcheck="false">SELECT * FROM employees LIMIT 5;</textarea>
+        <div class="splitter" title="Drag to resize"></div>
+        <div class="results">
+          <div class="subtabs"><button class="active">Result</button><span class="grow"></span><span class="muted small" id="pgNote">Queries are rolled back unless “Commit changes” is ticked.</span></div>
+          <div class="pane-body scroll" id="pgResult"><div class="empty">Run a query to see the result here.</div></div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- TABLES -->
+  <section class="view" id="view-tables">
+    <div class="pg-wrap">
+      <h2>Database tables <span class="muted small" id="tblEngine"></span></h2>
+      <div id="tblList"></div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
